@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modi Bakers — Fresh Cakes, Nankhatai &amp; Daily Bakery, Surat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       DESIGN TOKENS — Royal Heritage Surti Bakery (Burgundy + Saffron)
+       ============================================================ */
+    :root {
+      --bg: #FBF7F0;
+      --surface: #FFFFFF;
+      --surface-warm: #F4EBDD;
+      --burgundy: #4A1822;
+      --burgundy-deep: #320F16;
+      --burgundy-soft: #F3E5E7;
+      --gold: #C48A2C;
+      --gold-light: #E8C27A;
+      --gold-soft: #F8ECD4;
+      --ink: #241316;
+      --ink-muted: #675255;
+      --ink-soft: #967F82;
+      --veg: #2E6A41;
+      --veg-soft: #E5F2E8;
+      --wa: #1A8B4B;
+      --wa-hover: #14713C;
+      --line: rgba(36, 19, 22, 0.10);
+      --line-strong: rgba(36, 19, 22, 0.18);
+      --shadow-sm: 0 3px 12px rgba(50, 15, 22, 0.06);
+      --shadow-md: 0 14px 36px rgba(50, 15, 22, 0.10);
+      --shadow-lg: 0 24px 60px rgba(50, 15, 22, 0.18);
+      --r-sm: 10px;
+      --r-md: 16px;
+      --r-lg: 24px;
+      --r-xl: 32px;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; max-width: 100%; overflow-x: hidden; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Prevent grid horizontal overflow on narrow mobile screens */
+    .hero-grid > *, .branches-grid > *, .menu-grid > *, .builder-grid > *, .bulk-grid > *, .reviews-grid > *, .foot-grid > * { min-width: 0; }
+
+    .container {
+      width: min(1220px, calc(100% - 32px));
+      margin-inline: auto;
+    }
+
+    /* ============================================================
+       TOP BAR
+       ============================================================ */
+    .topbar {
+      background: var(--burgundy-deep);
+      color: #FBF4E9;
+      font-size: 12px;
+      text-align: center;
+      padding: 8px 14px;
+      letter-spacing: 0.02em;
+    }
+    .topbar strong { color: var(--gold-light); }
+
+    /* ============================================================
+       STICKY NAV
+       ============================================================ */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(251, 247, 240, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-crest {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--burgundy);
+      color: var(--gold-light);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      border: 1.5px solid var(--gold);
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 23px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      color: var(--burgundy);
+      white-space: nowrap;
+    }
+    .brand-sub {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+    .nav-links a:hover { color: var(--burgundy); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .branch-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      padding: 7px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .branch-pill select {
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 12.5px;
+      outline: none;
+      cursor: pointer;
+    }
+    .bag-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--burgundy);
+      color: #FBF4E9;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 15px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+    .bag-btn:hover { background: var(--burgundy-deep); transform: translateY(-1px); }
+    .bag-count {
+      background: var(--gold-light);
+      color: var(--burgundy-deep);
+      min-width: 20px; height: 20px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-grid;
+      place-items: center;
+      padding: 0 5px;
+    }
+
+    /* ============================================================
+       HERO — Heritage Magazine Split
+       ============================================================ */
+    .hero { padding: 36px 0 42px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 42px;
+      align-items: center;
+    }
+    .badge-heritage {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold-soft);
+      color: #7D5411;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4.3rem);
+      line-height: 0.98;
+      margin: 0 0 18px;
+      font-weight: 700;
+      color: var(--burgundy-deep);
+    }
+    .hero h1 em {
+      color: var(--gold);
+      font-style: italic;
+      font-weight: 600;
+    }
+    .hero-lead {
+      font-size: 16px;
+      color: var(--ink-muted);
+      max-width: 490px;
+      margin: 0 0 26px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-burgundy { background: var(--burgundy); color: #FBF4E9; box-shadow: var(--shadow-sm); }
+    .btn-burgundy:hover { background: var(--burgundy-deep); transform: translateY(-1px); }
+    .btn-outline { background: var(--surface); color: var(--burgundy); border-color: var(--line-strong); }
+    .btn-outline:hover { border-color: var(--gold); }
+    .btn-wa { background: var(--wa); color: #fff; box-shadow: 0 8px 22px rgba(26,139,75,0.22); }
+    .btn-wa:hover { background: var(--wa-hover); transform: translateY(-1px); }
+
+    .hero-trust {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+    .trust-stat strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 25px;
+      line-height: 1;
+      color: var(--burgundy);
+    }
+    .trust-stat span { font-size: 12px; color: var(--ink-muted); font-weight: 500; }
+
+    .hero-card {
+      position: relative;
+      border-radius: var(--r-xl);
+      overflow: hidden;
+      aspect-ratio: 4 / 4.2;
+      background: var(--surface-warm);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(196,138,44,0.25);
+    }
+    .hero-card img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-ribbon {
+      position: absolute;
+      top: 16px; left: 16px;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      border-radius: 14px;
+      padding: 9px 13px;
+      box-shadow: var(--shadow-md);
+      font-size: 12px;
+    }
+    .hero-ribbon strong { display: block; color: var(--burgundy); }
+    .hero-ribbon span { color: var(--ink-muted); font-size: 11px; }
+    .hero-strip {
+      position: absolute;
+      bottom: 16px; left: 16px; right: 16px;
+      background: rgba(50,15,22,0.92);
+      backdrop-filter: blur(8px);
+      color: #FBF4E9;
+      padding: 13px 16px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .hero-strip small { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold-light); font-weight: 700; }
+    .hero-strip strong { font-family: var(--font-display); font-size: 19px; font-weight: 600; line-height: 1.1; }
+    .chip-gold {
+      background: var(--gold-light);
+      color: var(--burgundy-deep);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* ============================================================
+       BRANCHES (5 SURAT LOCATIONS)
+       ============================================================ */
+    .branches-wrap { padding: 14px 0 36px; }
+    .branches-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+    .branch-card {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: var(--r-md);
+      padding: 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .branch-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .branch-card.active {
+      background: var(--burgundy-soft);
+      border-color: var(--burgundy);
+      box-shadow: var(--shadow-sm);
+    }
+    .branch-card strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 18px;
+      color: var(--burgundy-deep);
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+    .branch-card small { display: block; font-size: 11.5px; color: var(--ink-muted); line-height: 1.35; }
+    .branch-open {
+      display: inline-block;
+      margin-top: 7px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--veg);
+      background: var(--veg-soft);
+      padding: 2px 7px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* ============================================================
+       SECTION HEADS
+       ============================================================ */
+    section { padding: 52px 0; }
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .sec-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.6vw, 3rem);
+      line-height: 1.04;
+      margin: 0;
+      color: var(--burgundy-deep);
+      font-weight: 700;
+    }
+    .sec-sub {
+      color: var(--ink-muted);
+      font-size: 14.5px;
+      max-width: 440px;
+      margin: 0;
+    }
+
+    /* ============================================================
+       MENU CATALOG
+       ============================================================ */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .tab {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      color: var(--ink-muted);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .tab.active {
+      background: var(--burgundy);
+      color: #FBF4E9;
+      border-color: var(--burgundy);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .m-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .m-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .m-img {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: var(--surface-warm);
+      overflow: hidden;
+    }
+    .m-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+    .m-card:hover .m-img img { transform: scale(1.04); }
+    .veg-badge {
+      position: absolute;
+      top: 10px; left: 10px;
+      background: rgba(255,255,255,0.94);
+      color: var(--veg);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .veg-sq { width: 7px; height: 7px; border-radius: 2px; background: var(--veg); }
+    .hot-badge {
+      position: absolute;
+      top: 10px; right: 10px;
+      background: var(--burgundy);
+      color: var(--gold-light);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .m-body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
+    .m-cat { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); margin-bottom: 4px; }
+    .m-body h3 { margin: 0 0 6px; font-family: var(--font-display); font-size: 22px; font-weight: 700; line-height: 1.1; color: var(--burgundy-deep); }
+    .m-body p { margin: 0 0 14px; font-size: 13px; color: var(--ink-muted); flex: 1; }
+    .m-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .price { font-size: 18px; font-weight: 700; color: var(--ink); }
+    .price small { display: block; font-size: 11px; color: var(--ink-soft); font-weight: 500; }
+    .add-btn {
+      background: var(--surface-warm);
+      border: 1px solid var(--line-strong);
+      color: var(--burgundy);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .add-btn:hover { background: var(--burgundy); color: #FBF4E9; border-color: var(--burgundy); }
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      background: var(--burgundy);
+      color: #FBF4E9;
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .stepper button {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .stepper button:hover { background: var(--gold); color: var(--burgundy-deep); }
+    .stepper span { min-width: 24px; text-align: center; font-size: 13px; font-weight: 700; }
+
+    /* ============================================================
+       BULK & CUSTOM CAKE ORDER BUILDER
+       ============================================================ */
+    .builder-box {
+      background: var(--burgundy-deep);
+      color: #FBF4E9;
+      border-radius: var(--r-xl);
+      padding: clamp(22px, 4vw, 44px);
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+    .builder-box::before {
+      content: "";
+      position: absolute;
+      width: 380px; height: 380px;
+      left: -120px; bottom: -140px;
+      background: radial-gradient(circle, rgba(232,194,122,0.18), transparent 70%);
+      pointer-events: none;
+    }
+    .builder-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      position: relative;
+      z-index: 1;
+    }
+    .builder-box .kicker { color: var(--gold-light); }
+    .builder-box .sec-title { color: #FBF4E9; margin-bottom: 8px; }
+    .builder-box .sec-sub { color: rgba(251,244,233,0.75); margin-bottom: 22px; }
+
+    .opt-group { margin-bottom: 18px; }
+    .opt-label { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold-light); margin-bottom: 8px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #FBF4E9;
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--gold-light); color: var(--burgundy-deep); border-color: var(--gold-light); }
+    .form-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .fld label { display: block; font-size: 11.5px; color: rgba(251,244,233,0.75); margin-bottom: 5px; font-weight: 600; }
+    .fld input, .fld select {
+      width: 100%;
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      border-radius: var(--r-sm);
+      padding: 10px 12px;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .fld input::placeholder { color: rgba(255,255,255,0.45); }
+    .fld-full { grid-column: 1 / -1; }
+
+    .summary-card {
+      background: #FFFDF9;
+      color: var(--ink);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+    }
+    .summary-img { aspect-ratio: 4 / 2.9; overflow: hidden; background: var(--surface-warm); position: relative; }
+    .summary-img img { width: 100%; height: 100%; object-fit: cover; }
+    .summary-tag {
+      position: absolute; bottom: 10px; left: 10px;
+      background: rgba(50,15,22,0.9); color: var(--gold-light);
+      padding: 5px 11px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    }
+    .summary-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+    .summary-body h3 { margin: 0 0 10px; font-family: var(--font-display); font-size: 23px; color: var(--burgundy-deep); }
+    .spec { list-style: none; padding: 0; margin: 0 0 14px; border-top: 1px solid var(--line); font-size: 13px; }
+    .spec li { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px dashed var(--line); }
+    .spec li span { color: var(--ink-muted); }
+    .spec li strong { text-align: right; max-width: 62%; word-break: break-word; }
+    .est-row { display: flex; align-items: baseline; justify-content: space-between; margin: 4px 0 14px; }
+    .est-price { font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--burgundy); }
+
+    /* ============================================================
+       BULK / OWNER GROWTH VALUE SECTION
+       ============================================================ */
+    .bulk-card {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F7EFE2 100%);
+      border: 1.5px solid rgba(196,138,44,0.35);
+      border-radius: var(--r-xl);
+      padding: clamp(22px, 4vw, 42px);
+      box-shadow: var(--shadow-md);
+    }
+    .bulk-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .slider-row { margin-bottom: 16px; }
+    .slider-top { display: flex; justify-content: space-between; font-size: 13.5px; font-weight: 600; margin-bottom: 5px; }
+    .slider-top strong { color: var(--burgundy); }
+    input[type="range"] { width: 100%; accent-color: var(--burgundy); cursor: pointer; }
+    .roi-panel {
+      background: var(--burgundy);
+      color: #FBF4E9;
+      border-radius: var(--r-lg);
+      padding: 26px 20px;
+      text-align: center;
+    }
+    .roi-panel small { color: var(--gold-light); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; }
+    .roi-num { font-family: var(--font-display); font-size: clamp(2.4rem, 4vw, 3.3rem); font-weight: 700; color: var(--gold-light); line-height: 1.05; margin: 6px 0; }
+    .roi-split {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+      margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.14);
+    }
+    .roi-split strong { display: block; font-size: 17px; color: #fff; }
+    .roi-split span { font-size: 11px; color: rgba(251,244,233,0.72); }
+
+    /* ============================================================
+       REVIEWS & FOOTER
+       ============================================================ */
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .rev-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 20px; }
+    .stars { color: var(--gold); font-size: 14px; letter-spacing: 2px; margin-bottom: 8px; }
+    .rev-card p { margin: 0 0 12px; font-size: 13.5px; color: var(--ink-muted); font-style: italic; }
+    .rev-card strong { font-size: 13px; color: var(--burgundy-deep); }
+    .rev-card span { display: block; font-size: 11.5px; color: var(--ink-soft); }
+
+    footer {
+      background: var(--burgundy-deep);
+      color: rgba(251,244,233,0.82);
+      padding: 44px 0 92px;
+      margin-top: 32px;
+    }
+    .foot-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    footer h4 { font-family: var(--font-display); font-size: 21px; color: var(--gold-light); margin: 0 0 10px; }
+    footer p, footer li { font-size: 13px; color: rgba(251,244,233,0.74); margin: 0 0 5px; }
+    footer ul { list-style: none; padding: 0; margin: 0; }
+    .foot-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px; padding-top: 18px; font-size: 12px; color: rgba(251,244,233,0.62);
+    }
+    .credit-pill {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(232,194,122,0.3);
+      color: var(--gold-light);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    /* ============================================================
+       CART DRAWER & WHATSAPP MODAL
+       ============================================================ */
+    .overlay {
+      position: fixed; inset: 0; background: rgba(36,19,22,0.5);
+      backdrop-filter: blur(4px); z-index: 200; opacity: 0; pointer-events: none; transition: opacity 0.22s ease;
+    }
+    .overlay.open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 100%);
+      background: var(--bg); z-index: 210; display: flex; flex-direction: column;
+      transform: translateX(100%); transition: transform 0.26s cubic-bezier(0.22,1,0.36,1); box-shadow: var(--shadow-lg);
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head { padding: 16px 20px; background: var(--surface); border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+    .drawer-head h3 { margin: 0; font-family: var(--font-display); font-size: 24px; color: var(--burgundy); }
+    .icon-x { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--surface); font-size: 18px; cursor: pointer; display: grid; place-items: center; }
+    .drawer-body { padding: 16px 20px; overflow-y: auto; flex: 1; }
+    .c-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+    .c-row strong { display: block; font-size: 13.5px; }
+    .c-row small { color: var(--ink-muted); font-size: 12px; }
+    .drawer-foot { padding: 14px 20px 20px; background: var(--surface); border-top: 1px solid var(--line); }
+
+    .modal {
+      position: fixed; inset: 0; z-index: 250; display: grid; place-items: center;
+      padding: 14px; opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+    }
+    .modal.open { opacity: 1; pointer-events: auto; }
+    .modal-box { background: #ECE5DD; width: min(440px, 100%); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-lg); }
+    .modal-head { background: #075E54; color: #fff; padding: 13px 16px; display: flex; justify-content: space-between; align-items: center; }
+    .wa-bubble { margin: 16px; background: #DCF8C6; padding: 13px 15px; border-radius: 14px 4px 14px 14px; font-size: 13px; white-space: pre-wrap; max-height: 280px; overflow-y: auto; color: #1A1A1A; }
+    .modal-actions { padding: 0 16px 16px; display: flex; gap: 8px; }
+    .modal-actions .btn { flex: 1; padding: 11px 14px; font-size: 13px; }
+
+    .demo-bar {
+      position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+      z-index: 150; background: rgba(50,15,22,0.94); color: #FBF4E9;
+      padding: 6px 8px 6px 14px; border-radius: 999px; display: flex; align-items: center; gap: 10px;
+      font-size: 11.5px; box-shadow: var(--shadow-lg); max-width: calc(100% - 20px);
+    }
+    .demo-bar button { background: var(--gold-light); color: var(--burgundy-deep); border: none; border-radius: 999px; padding: 6px 11px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    body.hide-owner #owner-growth { display: none; }
+
+    .toast {
+      position: fixed; top: 72px; left: 50%; transform: translateX(-50%) translateY(-14px);
+      background: var(--burgundy-deep); color: #FBF4E9; padding: 9px 16px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 600; opacity: 0; pointer-events: none; transition: all 0.22s ease; z-index: 300;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ============================================================
+       RESPONSIVE — Tablet & All Mobile Sizes (320px–1024px)
+       ============================================================ */
+    @media (max-width: 1024px) {
+      .branches-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 920px) {
+      .nav-links { display: none; }
+      .hero-grid, .builder-grid, .bulk-grid { grid-template-columns: 1fr; gap: 26px; }
+      .menu-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      .reviews-grid, .foot-grid { grid-template-columns: 1fr; }
+      .hero-card { max-width: 540px; margin-inline: auto; width: 100%; aspect-ratio: 4 / 3.5; }
+    }
+    @media (max-width: 640px) {
+      .container { width: calc(100% - 24px); }
+      .topbar { font-size: 11px; padding: 6px 10px; }
+      .nav { gap: 8px; padding: 9px 0; }
+      .brand-crest { width: 34px; height: 34px; font-size: 17px; }
+      .brand-title { font-size: 19px; }
+      .brand-sub { display: none; }
+      .branch-pill { padding: 6px 8px; max-width: 128px; }
+      .branch-pill select { font-size: 11.5px; max-width: 94px; text-overflow: ellipsis; }
+      .bag-btn { padding: 8px 10px; gap: 5px; }
+      .bag-btn > span:not(.bag-count) { display: none; }
+      .hero { padding: 20px 0 26px; }
+      .badge-heritage { font-size: 10px; padding: 5px 10px; margin-bottom: 12px; }
+      .hero h1 { font-size: clamp(2.1rem, 9vw, 2.75rem); margin-bottom: 12px; }
+      .hero-lead { font-size: 14.5px; margin-bottom: 20px; }
+      .cta-row .btn { width: 100%; padding: 12px 16px; }
+      .hero-trust { gap: 16px; justify-content: space-between; }
+      .trust-stat strong { font-size: 21px; }
+      .hero-card { aspect-ratio: 4 / 3.8; border-radius: 22px; }
+      .hero-ribbon { top: 10px; left: 10px; padding: 7px 10px; font-size: 11px; }
+      .hero-strip { bottom: 10px; left: 10px; right: 10px; padding: 10px 12px; }
+      .hero-strip strong { font-size: 16px; }
+      .branches-grid { display: flex; overflow-x: auto; scrollbar-width: none; gap: 10px; padding-bottom: 4px; margin-inline: -12px; padding-inline: 12px; }
+      .branches-grid::-webkit-scrollbar { display: none; }
+      .branch-card { min-width: 185px; flex-shrink: 0; }
+      section { padding: 34px 0; }
+      .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -12px; padding-inline: 12px; }
+      .tabs::-webkit-scrollbar { display: none; }
+      .tab { flex-shrink: 0; font-size: 12.5px; padding: 7px 14px; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .builder-box, .bulk-card { padding: 20px 15px; border-radius: 22px; }
+      .form-2 { grid-template-columns: 1fr; }
+      .summary-body { padding: 15px; }
+      .est-price { font-size: 26px; }
+      .demo-bar span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 175px; }
+      .modal-actions { flex-direction: column; }
+    }
+    @media (max-width: 390px) {
+      .brand-title { font-size: 17px; }
+      .branch-pill { max-width: 110px; }
+      .branch-pill select { max-width: 78px; font-size: 11px; }
+      .hero-ribbon { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    Direct from <strong>Modi Bakers Surat</strong> · Fresh Cakes, Nankhatai &amp; Bulk Gift Boxes — <strong>0% Extra Fee</strong>
+  </div>
+
+  <header class="nav-wrap">
+    <div class="container nav">
+      <a href="#" class="brand">
+        <div class="brand-crest">M</div>
+        <div>
+          <span class="brand-title">Modi Bakers</span>
+          <span class="brand-sub">Surat’s Trusted Bakery</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#branches">5 Outlets</a>
+        <a href="#menu">Menu</a>
+        <a href="#bulk-order">Cakes &amp; Bulk</a>
+        <a href="#owner-growth">Growth Calc</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="branch-pill">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <select id="branchSelect" aria-label="Choose Surat branch"></select>
+        </div>
+        <button class="bag-btn" id="openBagBtn" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span>Bag</span>
+          <span class="bag-count" id="bagCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge-heritage">★ 4.4 Rated Local Favourite · 100% Eggless</div>
+        <h1>Baked with <em>Surti Warmth</em>, Every Single Morning.</h1>
+        <p class="hero-lead">
+          From rich Black Forest celebration cakes to ghee-roasted Nankhatai, Badam Pista cookies, crispy khari &amp; elaichi rusk — order fresh directly from your nearest Modi Bakers outlet.
+        </p>
+        <div class="cta-row">
+          <a href="#menu" class="btn btn-burgundy">Order Fresh Today</a>
+          <a href="#bulk-order" class="btn btn-outline">Custom Cake / Bulk Order</a>
+        </div>
+        <div class="hero-trust">
+          <div class="trust-stat"><strong>4.4★</strong><span>Hundreds of reviews</span></div>
+          <div class="trust-stat"><strong>5 Outlets</strong><span>Across Surat</span></div>
+          <div class="trust-stat"><strong>₹35+</strong><span>Honest daily prices</span></div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <img src="assets/black-forest-hero.jpg" alt="Classic Black Forest Cake by Modi Bakers Surat" />
+        <div class="hero-ribbon">
+          <strong>Classic Black Forest</strong>
+          <span>Fresh Cream · ₹900 / kg</span>
+        </div>
+        <div class="hero-strip">
+          <div>
+            <small id="heroBranchLbl">Pickup · City Light Road</small>
+            <strong>Same-Day Cakes &amp; Cookies</strong>
+          </div>
+          <a href="#bulk-order" class="chip-gold">Book Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 Branches Strip (horizontal scroll on mobile!) -->
+  <div class="branches-wrap" id="branches">
+    <div class="container">
+      <div class="branches-grid" id="branchesGrid"></div>
+    </div>
+  </div>
+
+  <!-- Menu -->
+  <section id="menu">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">Everyday Fresh Favorites</div>
+          <h2 class="sec-title">Cakes, Cookies, Nankhatai &amp; Daily Bakes</h2>
+        </div>
+        <p class="sec-sub">Direct bakery prices across all 5 Surat outlets. Add items to your bag and send your pickup order in one tap.</p>
+      </div>
+      <div class="tabs" id="catTabs"></div>
+      <div class="menu-grid" id="menuGrid"></div>
+    </div>
+  </section>
+
+  <!-- Interactive Cake & Bulk Gift Order Builder -->
+  <section id="bulk-order">
+    <div class="container">
+      <div class="builder-box">
+        <div class="builder-grid">
+          <div>
+            <div class="kicker">Instant WhatsApp Booking</div>
+            <h2 class="sec-title">Custom Cake &amp; Festive Bulk Box Estimator</h2>
+            <p class="sec-sub">Planning a birthday, wedding return-gift, or office celebration? Configure your order below for an instant price estimate.</p>
+
+            <div class="opt-group">
+              <span class="opt-label">1. Order Type</span>
+              <div class="chips" id="typeChips"></div>
+            </div>
+            <div class="opt-group">
+              <span class="opt-label" id="itemLabel">2. Choose Flavour / Item</span>
+              <div class="chips" id="itemChips"></div>
+            </div>
+            <div class="opt-group">
+              <span class="opt-label" id="qtyLabel">3. Weight / Quantity</span>
+              <div class="chips" id="qtyChips"></div>
+            </div>
+
+            <div class="form-2">
+              <div class="fld">
+                <label for="orderDate">Pickup Date</label>
+                <input type="date" id="orderDate" />
+              </div>
+              <div class="fld">
+                <label for="orderSlot">Time Slot</label>
+                <select id="orderSlot">
+                  <option>10:00 AM – 1:00 PM</option>
+                  <option>1:00 PM – 5:00 PM</option>
+                  <option selected>5:00 PM – 8:30 PM</option>
+                </select>
+              </div>
+              <div class="fld fld-full">
+                <label for="orderNote">Name on Cake / Gift Note (Optional)</label>
+                <input type="text" id="orderNote" maxlength="50" placeholder="e.g. Happy Birthday Meera / Custom company sticker" />
+              </div>
+            </div>
+          </div>
+
+          <div class="summary-card">
+            <div class="summary-img">
+              <img id="builderImg" src="assets/strawberry-cake.jpg" alt="Custom cake preview" />
+              <span class="summary-tag" id="builderTag">100% Eggless · Same Day</span>
+            </div>
+            <div class="summary-body">
+              <h3>Order Estimate</h3>
+              <ul class="spec">
+                <li><span>Type</span><strong id="sType">Celebration Cake</strong></li>
+                <li><span>Selection</span><strong id="sItem">Black Forest</strong></li>
+                <li><span>Size / Qty</span><strong id="sQty">1.0 kg</strong></li>
+                <li><span>Outlet</span><strong id="sBranch">City Light</strong></li>
+                <li><span>Pickup Slot</span><strong id="sSlot">5:00 PM – 8:30 PM</strong></li>
+                <li><span>Note</span><strong id="sNote">—</strong></li>
+              </ul>
+              <div class="est-row">
+                <div>
+                  <small style="color:var(--ink-muted);font-size:12px;">Estimated Total</small>
+                  <div style="font-size:11px;color:var(--veg);font-weight:700;">Direct bakery pricing</div>
+                </div>
+                <div class="est-price" id="sPrice">₹900</div>
+              </div>
+              <button class="btn btn-wa" style="width:100%;" id="sendBuilderBtn" type="button">Order / Preview on WhatsApp</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Owner Value Section -->
+  <section id="owner-growth">
+    <div class="container">
+      <div class="bulk-card">
+        <div class="bulk-grid">
+          <div>
+            <div class="kicker">For Modi Bakers Team · Growth Impact</div>
+            <h2 class="sec-title" style="margin-bottom:10px;">Capture Direct Cake &amp; Bulk Cookie Orders Online</h2>
+            <p class="sec-sub" style="margin-bottom:22px;">Right now Google searchers land on Justdial &amp; IndiaCakes where competitors also appear. See the extra monthly direct revenue from your own branded site:</p>
+            <div class="slider-row">
+              <div class="slider-top"><span>Direct Cake / Bulk Orders per Week</span><strong id="gOrdersVal">12 orders/wk</strong></div>
+              <input type="range" id="gOrders" min="4" max="60" value="12" />
+            </div>
+            <div class="slider-row" style="margin-bottom:0;">
+              <div class="slider-top"><span>Average Direct Order Value</span><strong id="gAovVal">₹850</strong></div>
+              <input type="range" id="gAov" min="300" max="2500" step="50" value="850" />
+            </div>
+          </div>
+          <div class="roi-panel">
+            <small>Additional Monthly Direct Sales</small>
+            <div class="roi-num" id="gMonthly">₹44,200</div>
+            <p style="font-size:13px;color:rgba(251,244,233,0.78);margin:0;">Estimated <strong id="gYearly" style="color:#fff;">₹5,30,400/year</strong> with zero aggregator fee.</p>
+            <div class="roi-split">
+              <div><strong>5 Outlets</strong><span>Unified catalog</span></div>
+              <div><strong>100% Owned</strong><span>Direct customer list</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section id="reviews">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">Customer Reviews</div>
+          <h2 class="sec-title">Loved by Surat Families Every Day</h2>
+        </div>
+        <p class="sec-sub">Trusted 4.4★ rating across City Light, Vesu, Piplod, Bharthana &amp; Umra for fresh taste and honest pricing.</p>
+      </div>
+      <div class="reviews-grid">
+        <div class="rev-card"><div class="stars">★★★★★</div><p>“Best value-for-money Black Forest cakes and super crisp khari-toast for morning chai. Never disappoints.”</p><strong>Kiran Mehta <span>City Light, Surat</span></strong></div>
+        <div class="rev-card"><div class="stars">★★★★☆</div><p>“Their ghee Nankhatai and Badam Pista cookies are always fresh. Always pick up a box whenever relatives visit.”</p><strong>Bhavna Patel <span>Vesu, Surat</span></strong></div>
+        <div class="rev-card"><div class="stars">★★★★★</div><p>“Affordable pastries and reliable fresh cream birthday cakes for family functions. Direct WhatsApp booking saves so much time.”</p><strong>Harshil Shah <span>Piplod, Surat</span></strong></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="foot-grid">
+        <div>
+          <h4>Modi Bakers</h4>
+          <p>Fresh cakes, pastries, traditional ghee Nankhatai, Badam Pista cookies, khari, toast &amp; breads across Surat.</p>
+          <p style="color:var(--gold-light);font-weight:600;margin-top:8px;">Direct WhatsApp: +91 94263 92062 / +91 84600 92062</p>
+        </div>
+        <div>
+          <h4>Surat Outlets</h4>
+          <ul>
+            <li>City Light / New City Light Road</li>
+            <li>Vesu · Bharthana VIP Rd (Sai Nagar)</li>
+            <li>Piplod Jakatnaka · Umra / Althan Bhatar</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Orders &amp; Timings</h4>
+          <ul>
+            <li>Mon – Sun: 8:30 AM – 10:00 PM</li>
+            <li>Custom cakes &amp; bulk gift tins</li>
+            <li>Zero extra app commission</li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 Modi Bakers Surat (Interactive Concept Demo)</span>
+        <span class="credit-pill">Crafted by Vaibhav Bhatt · Web &amp; App Developer, Surat</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="bagDrawer">
+    <div class="drawer-head">
+      <h3>Your Bakery Bag</h3>
+      <button class="icon-x" id="closeBagBtn" type="button">&times;</button>
+    </div>
+    <div class="drawer-body" id="bagBody"></div>
+    <div class="drawer-foot" id="bagFoot"></div>
+  </aside>
+
+  <div class="modal" id="waModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div><strong style="font-size:14px;display:block;">Modi Bakers · WhatsApp Order</strong><small style="opacity:.8;">+91 94263 92062</small></div>
+        <button class="icon-x" id="closeModalBtn" type="button" style="background:rgba(255,255,255,0.18);color:#fff;border:none;">&times;</button>
+      </div>
+      <div class="wa-bubble" id="waText"></div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="copyBtn" type="button">Copy Message</button>
+        <a class="btn btn-wa" id="waSendLink" href="#" target="_blank" rel="noopener">Open WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo-bar">
+    <span><strong>Demo Mode:</strong> Modi Bakers by Vaibhav Bhatt</span>
+    <button id="toggleOwnerBtn" type="button">Hide Growth Calc</button>
+  </div>
+  <div class="toast" id="toast">Added!</div>
+
+  <script>
+    const CONFIG = {
+      name: "Modi Bakers",
+      whatsapp: "919426392062",
+      branches: [
+        { id: "citylight", name: "City Light", addr: "New City Light Road, Surat", eta: "Ready in 20 min" },
+        { id: "vesu", name: "Vesu", addr: "Vesu Main Road area, Surat", eta: "Ready in 25 min" },
+        { id: "bharthana", name: "Bharthana VIP Rd", addr: "Plot 49, Sai Nagar, VIP Rd", eta: "Ready in 20 min" },
+        { id: "piplod", name: "Piplod Jakatnaka", addr: "Krishnadham Society, Piplod", eta: "Ready in 20 min" },
+        { id: "umra", name: "Umra / Althan", addr: "Althan Bhatar Road, Surat", eta: "Ready in 25 min" },
+      ],
+      menu: [
+        { id: 1, cat: "Celebration Cakes", name: "Classic Black Forest Cake", unit: "1 kg · Fresh Cream", price: 900, hot: true, img: "assets/black-forest-hero.jpg", desc: "Moist dark sponge layered with fresh whipped cream, chocolate shavings & cherries." },
+        { id: 2, cat: "Celebration Cakes", name: "Fresh Strawberry Cream Cake", unit: "1 kg · Eggless", price: 800, hot: true, img: "assets/strawberry-cake.jpg", desc: "Light vanilla sponge finished with strawberry glaze & delicate cream swirls." },
+        { id: 3, cat: "Cookies & Nankhatai", name: "Pure Ghee Surti Nankhatai", unit: "400 g Pack", price: 240, hot: true, img: "assets/nankhatai-cookies.jpg", desc: "Crumbly melt-in-mouth traditional cardamom Nankhatai baked golden every day." },
+        { id: 4, cat: "Cookies & Nankhatai", name: "Badam Pista Cookies", unit: "300 g Pack", price: 210, hot: true, img: "assets/nankhatai-cookies.jpg", desc: "Loaded with roasted almond & pistachio slivers — chai-time Surat bestseller." },
+        { id: 5, cat: "Khari & Daily Bakes", name: "Crispy Butter Puff Khari", unit: "250 g Pack", price: 75, hot: false, img: "assets/khari-rusk.jpg", desc: "Flaky multi-layered golden khari baked crisp for morning masala chai." },
+        { id: 6, cat: "Khari & Daily Bakes", name: "Elaichi Milk Rusk (Toast)", unit: "400 g Pack", price: 95, hot: false, img: "assets/khari-rusk.jpg", desc: "Crunchy double-baked sweet cardamom rusks & everyday family bread." },
+        { id: 7, cat: "Pastries & Snacks", name: "Black Forest & Strawberry Pastry", unit: "Box of 4 Pieces", price: 140, hot: true, img: "assets/strawberry-cake.jpg", desc: "Budget-friendly soft fresh-cream pastries — ₹35/piece bakery direct price." },
+        { id: 8, cat: "Cookies & Nankhatai", name: "Choco-Chip Butter Cookies", unit: "250 g Pack", price: 165, hot: false, img: "assets/nankhatai-cookies.jpg", desc: "Rich golden butter cookies packed with dark chocolate chips for kids & guests." },
+        { id: 9, cat: "Gift Hampers", name: "Festive Nankhatai & Cookie Box", unit: "Assorted 1 kg Tin", price: 599, hot: true, img: "assets/nankhatai-cookies.jpg", desc: "Custom corporate & wedding return-gift hamper ready for bulk bookings." },
+      ],
+      builderTypes: {
+        "Celebration Cake": {
+          img: "assets/strawberry-cake.jpg",
+          tag: "100% Eggless · Same Day",
+          itemLabel: "2. Choose Cake Flavour",
+          qtyLabel: "3. Cake Weight",
+          items: [
+            { name: "Black Forest", rate: 900 },
+            { name: "Strawberry", rate: 800 },
+            { name: "Pineapple Fresh Cream", rate: 750 },
+            { name: "Dutch Truffle", rate: 1050 },
+          ],
+          qtys: [
+            { label: "0.5 kg", mult: 0.55 },
+            { label: "1.0 kg", mult: 1 },
+            { label: "1.5 kg", mult: 1.5 },
+            { label: "2.0 kg", mult: 1.95 },
+          ],
+        },
+        "Bulk Gift Boxes": {
+          img: "assets/nankhatai-cookies.jpg",
+          tag: "Corporate & Wedding Bulk",
+          itemLabel: "2. Choose Assortment",
+          qtyLabel: "3. Number of Boxes",
+          items: [
+            { name: "Nankhatai Tin (400g)", rate: 220 },
+            { name: "Badam Pista Box (300g)", rate: 195 },
+            { name: "Festive Combo Tin (1kg)", rate: 560 },
+          ],
+          qtys: [
+            { label: "10 Boxes", mult: 10 },
+            { label: "25 Boxes", mult: 24 },
+            { label: "50 Boxes", mult: 46 },
+            { label: "100 Boxes", mult: 90 },
+          ],
+        },
+      },
+    };
+
+    const st = {
+      branchId: "citylight",
+      cat: "All",
+      bag: { 1: 1, 3: 2 },
+      bType: "Celebration Cake",
+      bItemIdx: 0,
+      bQtyIdx: 1,
+      lastMsg: "",
+    };
+
+    const inr = (n) => "₹" + Math.round(n).toLocaleString("en-IN");
+    const branch = () => CONFIG.branches.find((b) => b.id === st.branchId);
+    function toast(m) {
+      const el = document.getElementById("toast");
+      el.textContent = m; el.classList.add("show");
+      clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), 1600);
+    }
+
+    function renderBranches() {
+      document.getElementById("branchSelect").innerHTML = CONFIG.branches
+        .map((b) => `<option value="${b.id}" ${b.id === st.branchId ? "selected" : ""}>${b.name}</option>`).join("");
+      document.getElementById("branchesGrid").innerHTML = CONFIG.branches
+        .map((b) => `<button type="button" class="branch-card ${b.id === st.branchId ? "active" : ""}" onclick="pickBranch('${b.id}')"><strong>${b.name}</strong><small>${b.addr}</small><span class="branch-open">${b.eta}</span></button>`).join("");
+      document.getElementById("heroBranchLbl").textContent = `Pickup · ${branch().name}`;
+      document.getElementById("sBranch").textContent = branch().name;
+    }
+    function pickBranch(id) { st.branchId = id; renderBranches(); renderBag(); toast(`Branch: ${branch().name}`); }
+    document.getElementById("branchSelect").addEventListener("change", (e) => pickBranch(e.target.value));
+
+    function renderMenu() {
+      const cats = ["All", ...new Set(CONFIG.menu.map((m) => m.cat))];
+      document.getElementById("catTabs").innerHTML = cats
+        .map((c) => `<button type="button" class="tab ${c === st.cat ? "active" : ""}" onclick="setCat('${c}')">${c}</button>`).join("");
+      const list = st.cat === "All" ? CONFIG.menu : CONFIG.menu.filter((m) => m.cat === st.cat);
+      document.getElementById("menuGrid").innerHTML = list.map((m) => {
+        const q = st.bag[m.id] || 0;
+        return `<article class="m-card">
+          <div class="m-img"><img src="${m.img}" alt="${m.name}" loading="lazy" /><span class="veg-badge"><span class="veg-sq"></span>100% Veg</span>${m.hot ? `<span class="hot-badge">Popular</span>` : ""}</div>
+          <div class="m-body">
+            <div class="m-cat">${m.cat}</div>
+            <h3>${m.name}</h3>
+            <p>${m.desc}</p>
+            <div class="m-foot">
+              <div class="price">${inr(m.price)}<small>${m.unit}</small></div>
+              ${q === 0 ? `<button type="button" class="add-btn" onclick="chg(${m.id},1)">+ Add</button>` : `<div class="stepper"><button type="button" onclick="chg(${m.id},-1)">−</button><span>${q}</span><button type="button" onclick="chg(${m.id},1)">+</button></div>`}
+            </div>
+          </div>
+        </article>`;
+      }).join("");
+    }
+    function setCat(c) { st.cat = c; renderMenu(); }
+    function chg(id, d) {
+      const n = (st.bag[id] || 0) + d;
+      if (n <= 0) delete st.bag[id]; else st.bag[id] = n;
+      renderMenu(); renderBag();
+      if (d > 0 && n === 1) toast("Added to bag");
+    }
+
+    function renderBag() {
+      const entries = Object.entries(st.bag);
+      const count = entries.reduce((s, [, q]) => s + q, 0);
+      document.getElementById("bagCount").textContent = count;
+      const body = document.getElementById("bagBody");
+      const foot = document.getElementById("bagFoot");
+      if (!entries.length) {
+        body.innerHTML = `<p style="text-align:center;color:var(--ink-muted);padding:32px 10px;">Your bag is empty. Add cakes, Nankhatai or daily khari to order!</p>`;
+        foot.innerHTML = `<button class="btn btn-burgundy" style="width:100%;" onclick="closeBag()">Browse Menu</button>`;
+        return;
+      }
+      let total = 0;
+      const rows = entries.map(([id, q]) => {
+        const m = CONFIG.menu.find((x) => x.id === Number(id));
+        const sub = m.price * q; total += sub;
+        return `<div class="c-row"><div><strong>${m.name}</strong><small>${inr(m.price)} × ${q} = ${inr(sub)}</small></div><div class="stepper"><button type="button" onclick="chg(${m.id},-1)">−</button><span>${q}</span><button type="button" onclick="chg(${m.id},1)">+</button></div></div>`;
+      }).join("");
+      body.innerHTML = `<div style="font-size:12px;background:var(--veg-soft);color:var(--veg);padding:8px 12px;border-radius:10px;font-weight:600;margin-bottom:10px;">Pickup: ${branch().name} · Direct Price</div>${rows}`;
+      foot.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;"><span style="color:var(--ink-muted);font-weight:600;">Total (${count} items)</span><strong style="font-family:var(--font-display);font-size:26px;color:var(--burgundy);">${inr(total)}</strong></div><button class="btn btn-wa" style="width:100%;" onclick="bagWa(${total})">Send Order on WhatsApp</button>`;
+    }
+    function bagWa(total) {
+      closeBag();
+      const items = Object.entries(st.bag).map(([id, q]) => {
+        const m = CONFIG.menu.find((x) => x.id === Number(id));
+        return `• ${m.name} × ${q} — ${inr(m.price * q)}`;
+      }).join("\n");
+      openModal(`Hi ${CONFIG.name} (${branch().name})!\nI'd like to place a direct pickup order:\n\n${items}\n\n*Total:* ${inr(total)}\nPlease confirm availability. Thanks!`);
+    }
+
+    const openBag = () => { document.getElementById("bagDrawer").classList.add("open"); document.getElementById("overlay").classList.add("open"); };
+    const closeBag = () => { document.getElementById("bagDrawer").classList.remove("open"); document.getElementById("overlay").classList.remove("open"); };
+    document.getElementById("openBagBtn").addEventListener("click", openBag);
+    document.getElementById("closeBagBtn").addEventListener("click", closeBag);
+    document.getElementById("overlay").addEventListener("click", () => { closeBag(); closeModal(); });
+
+    function renderBuilder() {
+      const cfg = CONFIG.builderTypes[st.bType];
+      if (st.bItemIdx >= cfg.items.length) st.bItemIdx = 0;
+      if (st.bQtyIdx >= cfg.qtys.length) st.bQtyIdx = 0;
+      document.getElementById("typeChips").innerHTML = Object.keys(CONFIG.builderTypes)
+        .map((t) => `<button type="button" class="chip ${t === st.bType ? "active" : ""}" onclick="setBType('${t}')">${t}</button>`).join("");
+      document.getElementById("itemLabel").textContent = cfg.itemLabel;
+      document.getElementById("qtyLabel").textContent = cfg.qtyLabel;
+      document.getElementById("itemChips").innerHTML = cfg.items
+        .map((it, i) => `<button type="button" class="chip ${i === st.bItemIdx ? "active" : ""}" onclick="st.bItemIdx=${i};renderBuilder()">${it.name}</button>`).join("");
+      document.getElementById("qtyChips").innerHTML = cfg.qtys
+        .map((q, i) => `<button type="button" class="chip ${i === st.bQtyIdx ? "active" : ""}" onclick="st.bQtyIdx=${i};renderBuilder()">${q.label}</button>`).join("");
+
+      const item = cfg.items[st.bItemIdx], qty = cfg.qtys[st.bQtyIdx];
+      const price = Math.round((item.rate * qty.mult) / 10) * 10;
+      document.getElementById("builderImg").src = cfg.img;
+      document.getElementById("builderTag").textContent = cfg.tag;
+      document.getElementById("sType").textContent = st.bType;
+      document.getElementById("sItem").textContent = item.name;
+      document.getElementById("sQty").textContent = qty.label;
+      document.getElementById("sSlot").textContent = document.getElementById("orderSlot").value;
+      document.getElementById("sNote").textContent = document.getElementById("orderNote").value.trim() || "—";
+      document.getElementById("sPrice").textContent = inr(price);
+      st.bPrice = price;
+    }
+    function setBType(t) { st.bType = t; st.bItemIdx = 0; st.bQtyIdx = 1; renderBuilder(); }
+    document.getElementById("orderSlot").addEventListener("change", renderBuilder);
+    document.getElementById("orderNote").addEventListener("input", renderBuilder);
+    document.getElementById("orderDate").value = new Date(Date.now() + 86400000).toISOString().split("T")[0];
+    document.getElementById("sendBuilderBtn").addEventListener("click", () => {
+      const cfg = CONFIG.builderTypes[st.bType];
+      const item = cfg.items[st.bItemIdx], qty = cfg.qtys[st.bQtyIdx];
+      const date = document.getElementById("orderDate").value;
+      const slot = document.getElementById("orderSlot").value;
+      const note = document.getElementById("orderNote").value.trim() || "None";
+      openModal(`Hi ${CONFIG.name} (${branch().name})!\nI'd like to inquire/book:\n\n• *Type:* ${st.bType}\n• *Item:* ${item.name}\n• *Qty/Size:* ${qty.label}\n• *Pickup:* ${date} (${slot})\n• *Note:* ${note}\n• *Est. Total:* ${inr(st.bPrice)}\n\nPlease confirm availability. Thank you!`);
+    });
+
+    function openModal(txt) {
+      st.lastMsg = txt;
+      document.getElementById("waText").textContent = txt;
+      document.getElementById("waSendLink").href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(txt)}`;
+      document.getElementById("waModal").classList.add("open");
+      document.getElementById("overlay").classList.add("open");
+    }
+    function closeModal() {
+      document.getElementById("waModal").classList.remove("open");
+      if (!document.getElementById("bagDrawer").classList.contains("open")) document.getElementById("overlay").classList.remove("open");
+    }
+    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+    document.getElementById("copyBtn").addEventListener("click", () => navigator.clipboard.writeText(st.lastMsg).then(() => toast("Copied!")));
+
+    function updateGrowth() {
+      const wk = Number(document.getElementById("gOrders").value);
+      const aov = Number(document.getElementById("gAov").value);
+      const mo = wk * 4.33 * aov;
+      document.getElementById("gOrdersVal").textContent = `${wk} orders/wk`;
+      document.getElementById("gAovVal").textContent = inr(aov);
+      document.getElementById("gMonthly").textContent = inr(mo);
+      document.getElementById("gYearly").textContent = `${inr(mo * 12)}/year`;
+    }
+    document.getElementById("gOrders").addEventListener("input", updateGrowth);
+    document.getElementById("gAov").addEventListener("input", updateGrowth);
+
+    document.getElementById("toggleOwnerBtn").addEventListener("click", (e) => {
+      const hidden = document.body.classList.toggle("hide-owner");
+      e.target.textContent = hidden ? "Show Growth Calc" : "Hide Growth Calc";
+    });
+
+    renderBranches(); renderMenu(); renderBag(); renderBuilder(); updateGrowth();
+  </script>
+</body>
+</html>
