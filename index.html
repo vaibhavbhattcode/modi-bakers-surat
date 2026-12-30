@@ -730,6 +730,16 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+    .mobile-branch-bar { display: none; border-top: 1px solid var(--line); padding: 7px 0; background: rgba(251,247,240,0.96); }
+    .mobile-branch-pill {
+      display: flex; align-items: center; gap: 7px;
+      width: 100%; background: var(--surface); border: 1px solid var(--line-strong);
+      border-radius: 999px; padding: 6px 12px; font-size: 12.5px; color: var(--burgundy);
+    }
+    .mobile-branch-pill svg { flex-shrink: 0; color: var(--gold); }
+    .mb-prefix { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); flex-shrink: 0; }
+    .mobile-branch-pill select { flex: 1; min-width: 0; border: none; background: transparent; color: var(--ink); font-size: 12.5px; font-weight: 700; outline: none; }
+
     /* ============================================================
        RESPONSIVE — Tablet & All Mobile Sizes (320px–1024px)
        ============================================================ */
@@ -745,30 +755,30 @@
     }
     @media (max-width: 640px) {
       .container { width: calc(100% - 24px); }
-      .topbar { font-size: 11px; padding: 6px 10px; }
-      .nav { gap: 8px; padding: 9px 0; }
+      .topbar { font-size: 10.5px; padding: 6px 10px; line-height: 1.3; }
+      .nav { gap: 10px; padding: 9px 0; }
       .brand-crest { width: 34px; height: 34px; font-size: 17px; }
-      .brand-title { font-size: 19px; }
+      .brand-title { font-size: 20px; }
       .brand-sub { display: none; }
-      .branch-pill { padding: 6px 8px; max-width: 128px; }
-      .branch-pill select { font-size: 11.5px; max-width: 94px; text-overflow: ellipsis; }
-      .bag-btn { padding: 8px 10px; gap: 5px; }
-      .bag-btn > span:not(.bag-count) { display: none; }
-      .hero { padding: 20px 0 26px; }
+      .desktop-only { display: none !important; }
+      .mobile-branch-bar { display: block; }
+      .bag-btn { padding: 8px 13px; gap: 6px; font-size: 12.5px; flex-shrink: 0; }
+      .hero { padding: 18px 0 26px; }
       .badge-heritage { font-size: 10px; padding: 5px 10px; margin-bottom: 12px; }
-      .hero h1 { font-size: clamp(2.1rem, 9vw, 2.75rem); margin-bottom: 12px; }
-      .hero-lead { font-size: 14.5px; margin-bottom: 20px; }
+      .hero h1 { font-size: clamp(2rem, 9.2vw, 2.7rem); margin-bottom: 12px; }
+      .hero-lead { font-size: 14px; margin-bottom: 18px; }
       .cta-row .btn { width: 100%; padding: 12px 16px; }
-      .hero-trust { gap: 16px; justify-content: space-between; }
-      .trust-stat strong { font-size: 21px; }
+      .hero-trust { gap: 12px; justify-content: space-between; }
+      .trust-stat strong { font-size: 20px; }
+      .trust-stat span { font-size: 11px; }
       .hero-card { aspect-ratio: 4 / 3.8; border-radius: 22px; }
       .hero-ribbon { top: 10px; left: 10px; padding: 7px 10px; font-size: 11px; }
       .hero-strip { bottom: 10px; left: 10px; right: 10px; padding: 10px 12px; }
-      .hero-strip strong { font-size: 16px; }
+      .hero-strip strong { font-size: 15px; }
       .branches-grid { display: flex; overflow-x: auto; scrollbar-width: none; gap: 10px; padding-bottom: 4px; margin-inline: -12px; padding-inline: 12px; }
       .branches-grid::-webkit-scrollbar { display: none; }
       .branch-card { min-width: 185px; flex-shrink: 0; }
-      section { padding: 34px 0; }
+      section { padding: 32px 0; }
       .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -12px; padding-inline: 12px; }
       .tabs::-webkit-scrollbar { display: none; }
       .tab { flex-shrink: 0; font-size: 12.5px; padding: 7px 14px; }
@@ -777,14 +787,13 @@
       .form-2 { grid-template-columns: 1fr; }
       .summary-body { padding: 15px; }
       .est-price { font-size: 26px; }
-      .demo-bar span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 175px; }
+      .demo-bar span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 165px; }
       .modal-actions { flex-direction: column; }
     }
     @media (max-width: 390px) {
-      .brand-title { font-size: 17px; }
-      .branch-pill { max-width: 110px; }
-      .branch-pill select { max-width: 78px; font-size: 11px; }
+      .brand-title { font-size: 18.5px; }
       .hero-ribbon { display: none; }
+      .bag-btn > span:not(.bag-count) { display: none; }
     }
   </style>
 </head>
@@ -812,7 +821,7 @@
       </nav>
 
       <div class="nav-actions">
-        <div class="branch-pill">
+        <div class="branch-pill desktop-only">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
           <select id="branchSelect" aria-label="Choose Surat branch"></select>
         </div>
@@ -821,6 +830,15 @@
           <span>Bag</span>
           <span class="bag-count" id="bagCount">0</span>
         </button>
+      </div>
+    </div>
+    <div class="mobile-branch-bar">
+      <div class="container">
+        <label class="mobile-branch-pill" for="branchSelectMobile">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span class="mb-prefix">Pickup:</span>
+          <select id="branchSelectMobile" aria-label="Choose Surat branch on mobile"></select>
+        </label>
       </div>
     </div>
   </header>
@@ -1149,8 +1167,11 @@
     }
 
     function renderBranches() {
-      document.getElementById("branchSelect").innerHTML = CONFIG.branches
+      const opts = CONFIG.branches
         .map((b) => `<option value="${b.id}" ${b.id === st.branchId ? "selected" : ""}>${b.name}</option>`).join("");
+      document.getElementById("branchSelect").innerHTML = opts;
+      const mSel = document.getElementById("branchSelectMobile");
+      if (mSel) mSel.innerHTML = opts;
       document.getElementById("branchesGrid").innerHTML = CONFIG.branches
         .map((b) => `<button type="button" class="branch-card ${b.id === st.branchId ? "active" : ""}" onclick="pickBranch('${b.id}')"><strong>${b.name}</strong><small>${b.addr}</small><span class="branch-open">${b.eta}</span></button>`).join("");
       document.getElementById("heroBranchLbl").textContent = `Pickup · ${branch().name}`;
@@ -1158,6 +1179,7 @@
     }
     function pickBranch(id) { st.branchId = id; renderBranches(); renderBag(); toast(`Branch: ${branch().name}`); }
     document.getElementById("branchSelect").addEventListener("change", (e) => pickBranch(e.target.value));
+    document.getElementById("branchSelectMobile").addEventListener("change", (e) => pickBranch(e.target.value));
 
     function renderMenu() {
       const cats = ["All", ...new Set(CONFIG.menu.map((m) => m.cat))];
