@@ -654,7 +654,7 @@
     footer {
       background: var(--burgundy-deep);
       color: rgba(251,244,233,0.82);
-      padding: 44px 0 92px;
+      padding: 44px 0 36px;
       margin-top: 32px;
     }
     .foot-grid {
@@ -817,7 +817,7 @@
         <a href="#branches">5 Outlets</a>
         <a href="#menu">Menu</a>
         <a href="#bulk-order">Cakes &amp; Bulk</a>
-        <a href="#owner-growth">Growth Calc</a>
+        <a href="#reviews">Reviews</a>
       </nav>
 
       <div class="nav-actions">
@@ -975,38 +975,6 @@
     </div>
   </section>
 
-  <!-- Owner Value Section -->
-  <section id="owner-growth">
-    <div class="container">
-      <div class="bulk-card">
-        <div class="bulk-grid">
-          <div>
-            <div class="kicker">For Modi Bakers Team · Growth Impact</div>
-            <h2 class="sec-title" style="margin-bottom:10px;">Capture Direct Cake &amp; Bulk Cookie Orders Online</h2>
-            <p class="sec-sub" style="margin-bottom:22px;">Right now Google searchers land on Justdial &amp; IndiaCakes where competitors also appear. See the extra monthly direct revenue from your own branded site:</p>
-            <div class="slider-row">
-              <div class="slider-top"><span>Direct Cake / Bulk Orders per Week</span><strong id="gOrdersVal">12 orders/wk</strong></div>
-              <input type="range" id="gOrders" min="4" max="60" value="12" />
-            </div>
-            <div class="slider-row" style="margin-bottom:0;">
-              <div class="slider-top"><span>Average Direct Order Value</span><strong id="gAovVal">₹850</strong></div>
-              <input type="range" id="gAov" min="300" max="2500" step="50" value="850" />
-            </div>
-          </div>
-          <div class="roi-panel">
-            <small>Additional Monthly Direct Sales</small>
-            <div class="roi-num" id="gMonthly">₹44,200</div>
-            <p style="font-size:13px;color:rgba(251,244,233,0.78);margin:0;">Estimated <strong id="gYearly" style="color:#fff;">₹5,30,400/year</strong> with zero aggregator fee.</p>
-            <div class="roi-split">
-              <div><strong>5 Outlets</strong><span>Unified catalog</span></div>
-              <div><strong>100% Owned</strong><span>Direct customer list</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- Reviews -->
   <section id="reviews">
     <div class="container">
@@ -1081,10 +1049,6 @@
     </div>
   </div>
 
-  <div class="demo-bar">
-    <span><strong>Demo Mode:</strong> Modi Bakers by Vaibhav Bhatt</span>
-    <button id="toggleOwnerBtn" type="button">Hide Growth Calc</button>
-  </div>
   <div class="toast" id="toast">Added!</div>
 
   <script>
@@ -1297,24 +1261,7 @@
     document.getElementById("closeModalBtn").addEventListener("click", closeModal);
     document.getElementById("copyBtn").addEventListener("click", () => navigator.clipboard.writeText(st.lastMsg).then(() => toast("Copied!")));
 
-    function updateGrowth() {
-      const wk = Number(document.getElementById("gOrders").value);
-      const aov = Number(document.getElementById("gAov").value);
-      const mo = wk * 4.33 * aov;
-      document.getElementById("gOrdersVal").textContent = `${wk} orders/wk`;
-      document.getElementById("gAovVal").textContent = inr(aov);
-      document.getElementById("gMonthly").textContent = inr(mo);
-      document.getElementById("gYearly").textContent = `${inr(mo * 12)}/year`;
-    }
-    document.getElementById("gOrders").addEventListener("input", updateGrowth);
-    document.getElementById("gAov").addEventListener("input", updateGrowth);
-
-    document.getElementById("toggleOwnerBtn").addEventListener("click", (e) => {
-      const hidden = document.body.classList.toggle("hide-owner");
-      e.target.textContent = hidden ? "Show Growth Calc" : "Hide Growth Calc";
-    });
-
-    renderBranches(); renderMenu(); renderBag(); renderBuilder(); updateGrowth();
+    renderBranches(); renderMenu(); renderBag(); renderBuilder();
   </script>
 </body>
 </html>
